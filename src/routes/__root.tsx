@@ -77,9 +77,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Alex Rivera — Full Stack Developer" },
+      { title: "Pravallika — Full Stack Developer" },
       { name: "description", content: "Full-stack developer building thoughtful web products with React, TypeScript and Node. Selected projects, writing, and contact." },
-      { property: "og:title", content: "Alex Rivera — Full Stack Developer" },
+      { property: "og:title", content: "Pravallika — Full Stack Developer" },
       { property: "og:description", content: "Full-stack developer building thoughtful web products with React, TypeScript and Node." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

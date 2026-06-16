@@ -18,13 +18,13 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Alex Rivera — Full Stack Developer & Designer" },
+      { title: "Pravallika — Full Stack Developer & Designer" },
       {
         name: "description",
         content:
-          "Portfolio of Alex Rivera, a full-stack developer crafting fast, accessible web products with React, TypeScript, and Node.js.",
+          "Portfolio of Pravallika, a full-stack developer crafting fast, accessible web products with React, TypeScript, and Node.js.",
       },
-      { property: "og:title", content: "Alex Rivera — Full Stack Developer" },
+      { property: "og:title", content: "Pravallika — Full Stack Developer" },
       {
         property: "og:description",
         content: "Selected work, skills, and a way to get in touch.",
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Person",
-          name: "Alex Rivera",
+          name: "Pravallika",
           jobTitle: "Full Stack Developer",
           url: "/",
           sameAs: [
@@ -128,7 +128,7 @@ function Nav() {
         <div className="flex items-center justify-between rounded-full border border-white/10 bg-background/60 backdrop-blur-xl pl-5 pr-2 py-2">
           <a href="#top" className="flex items-center gap-2 text-sm font-medium">
             <span className="h-2 w-2 rounded-full bg-lime shadow-[0_0_12px_var(--lime)]" />
-            <span>Alex Rivera</span>
+            <span>Pravallika</span>
           </a>
           <nav className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
             <a href="#work" className="hover:text-foreground transition">Work</a>
@@ -174,7 +174,7 @@ function Hero() {
 
         <div className="mt-12 grid md:grid-cols-[1fr_auto] gap-8 items-end">
           <p className="max-w-xl text-base sm:text-lg text-muted-foreground leading-relaxed">
-            I'm Alex — a full-stack developer who treats the browser like a craft.
+            I'm Pravallika — a full-stack developer who treats the browser like a craft.
             For the past four years I've shipped SaaS, internal tools, and open
             source for startups across three continents.
           </p>
@@ -434,7 +434,7 @@ function Footer() {
   return (
     <footer className="border-t border-white/10 py-10">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground font-mono">
-        <span>© 2026 Alex Rivera. Crafted in TanStack Start.</span>
+        <span>© 2026 Pravallika. Crafted in TanStack Start.</span>
         <span>v1.0 — Last updated June 2026</span>
       </div>
     </footer>
