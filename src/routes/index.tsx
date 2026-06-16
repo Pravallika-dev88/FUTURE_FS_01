@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  ArrowUpRight,
+  ArrowRight,
+  ArrowDown,
+  Download,
   Github,
   Linkedin,
   Mail,
@@ -12,22 +14,23 @@ import {
   Layout,
   Cpu,
   Send,
-  Twitter,
+  Trophy,
+  GraduationCap,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Pravallika — Full Stack Developer & Designer" },
+      { title: "Pravallika — Aspiring Full Stack Developer" },
       {
         name: "description",
         content:
-          "Portfolio of Pravallika, a full-stack developer crafting fast, accessible web products with React, TypeScript, and Node.js.",
+          "Portfolio of Pravallika — Computer Science (AI-ML) student building intelligent, full-stack web products and ML pipelines.",
       },
-      { property: "og:title", content: "Pravallika — Full Stack Developer" },
+      { property: "og:title", content: "Pravallika — Aspiring Full Stack Developer" },
       {
         property: "og:description",
-        content: "Selected work, skills, and a way to get in touch.",
+        content: "Projects, skills, achievements, and contact.",
       },
       { property: "og:url", content: "/" },
     ],
@@ -39,12 +42,8 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Person",
           name: "Pravallika",
-          jobTitle: "Full Stack Developer",
+          jobTitle: "Aspiring Full Stack Developer",
           url: "/",
-          sameAs: [
-            "https://github.com/",
-            "https://www.linkedin.com/",
-          ],
         }),
       },
     ],
@@ -52,68 +51,63 @@ export const Route = createFileRoute("/")({
   component: Portfolio,
 });
 
-const SKILLS = [
-  "TypeScript", "React", "Next.js", "Node.js", "TanStack", "PostgreSQL",
-  "Tailwind CSS", "Framer Motion", "Prisma", "tRPC", "Docker", "AWS",
-  "Figma", "GraphQL", "Redis", "Vitest",
+const ROLES = [
+  "Full Stack Developer",
+  "AI / ML Enthusiast",
+  "Problem Solver",
+  "Open Source Contributor",
 ];
 
-const STACK = [
-  { icon: Layout, label: "Frontend", items: ["React 19", "TanStack Start", "Tailwind v4", "Radix UI"] },
-  { icon: Cpu, label: "Backend", items: ["Node.js", "tRPC", "REST APIs", "WebSockets"] },
-  { icon: Database, label: "Data", items: ["PostgreSQL", "Prisma", "Redis", "Supabase"] },
-  { icon: Code2, label: "Tooling", items: ["Vite", "Vitest", "Docker", "GitHub Actions"] },
+const SKILLS = [
+  { icon: Layout, label: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "TypeScript"] },
+  { icon: Cpu, label: "Backend", items: ["Node.js", "Express", "REST APIs", "JWT Auth"] },
+  { icon: Database, label: "Data & ML", items: ["MongoDB", "PostgreSQL", "Python", "scikit-learn"] },
+  { icon: Code2, label: "Tools", items: ["Git & GitHub", "VS Code", "Figma", "Postman"] },
 ];
 
 const PROJECTS = [
   {
-    n: "01",
-    title: "Linkfold",
-    tag: "SaaS · Full Stack",
-    year: "2025",
-    desc: "A link-in-bio tool with realtime analytics, custom domains, and a no-code page builder. Built for creators who want full ownership of their landing pages.",
-    stack: ["Next.js", "Postgres", "Stripe", "Cloudflare"],
-    href: "#",
-  },
-  {
-    n: "02",
-    title: "Northbeam Notes",
-    tag: "Productivity · React",
-    year: "2025",
-    desc: "Markdown-first knowledge base with bi-directional linking, local-first sync, and a graph view. Earned 4k stars in its first month on GitHub.",
-    stack: ["React", "TipTap", "SQLite", "Yjs"],
-    href: "#",
-  },
-  {
-    n: "03",
-    title: "Halftide API",
-    tag: "Open Source · Backend",
-    year: "2024",
-    desc: "Lightweight tide and surf forecast API used by 12 indie iOS apps. Caches NOAA data at the edge with a 99.98% uptime over 8 months.",
-    stack: ["Node.js", "Hono", "Redis", "Workers"],
-    href: "#",
-  },
-  {
-    n: "04",
-    title: "Future Interns — Task Tracker",
-    tag: "Internship · Full Stack",
-    year: "2024",
-    desc: "A submission and feedback portal built during my Full Stack internship at Future Interns. Role-based dashboards for mentors and interns.",
+    title: "Task Tracker — Future Interns",
+    tag: "Full Stack · MERN",
+    desc: "A submission & feedback portal built during my Full Stack internship. Role-based dashboards for mentors and interns with JWT auth.",
     stack: ["React", "Express", "MongoDB", "JWT"],
-    href: "#",
   },
+  {
+    title: "Smart Study Planner",
+    tag: "AI · React",
+    desc: "An AI-assisted study planner that builds personalized weekly schedules from your goals using a lightweight ML scoring model.",
+    stack: ["React", "Python", "FastAPI", "scikit-learn"],
+  },
+  {
+    title: "Portfolio v1",
+    tag: "Web · TanStack",
+    desc: "This very site — a fast, accessible personal portfolio built with TanStack Start, Tailwind v4 and a custom violet design system.",
+    stack: ["TanStack Start", "Tailwind", "TypeScript"],
+  },
+  {
+    title: "Sentiment Dashboard",
+    tag: "ML · Data Viz",
+    desc: "Real-time sentiment analysis dashboard for product reviews using a fine-tuned NLP model and a Recharts visualization layer.",
+    stack: ["Python", "Flask", "React", "Recharts"],
+  },
+];
+
+const ACHIEVEMENTS = [
+  { icon: Trophy, title: "Future Interns — Full Stack Track", desc: "Selected as a Full Stack Web Development intern. Building production-ready projects mentored by industry developers." },
+  { icon: GraduationCap, title: "B.Tech in Computer Science (AI-ML)", desc: "Pursuing a specialization in Artificial Intelligence & Machine Learning with a consistent academic record." },
+  { icon: Sparkles, title: "Hackathon Finalist", desc: "Reached the final round of an inter-college hackathon with an AI-powered accessibility tool." },
 ];
 
 function Portfolio() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen text-foreground">
       <Nav />
       <main>
         <Hero />
-        <Marquee />
         <About />
+        <Skills />
         <Projects />
-        <Stack />
+        <Achievements />
         <Contact />
       </main>
       <Footer />
@@ -122,25 +116,35 @@ function Portfolio() {
 }
 
 function Nav() {
+  const links = [
+    { href: "#about", label: "About" },
+    { href: "#skills", label: "Skills" },
+    { href: "#projects", label: "Projects" },
+    { href: "#achievements", label: "Achievements" },
+    { href: "#contact", label: "Contact" },
+  ];
   return (
     <header className="fixed top-0 inset-x-0 z-50">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 mt-4">
-        <div className="flex items-center justify-between rounded-full border border-white/10 bg-background/60 backdrop-blur-xl pl-5 pr-2 py-2">
-          <a href="#top" className="flex items-center gap-2 text-sm font-medium">
-            <span className="h-2 w-2 rounded-full bg-lime shadow-[0_0_12px_var(--lime)]" />
-            <span>Pravallika</span>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 mt-4">
+        <div className="flex items-center justify-between rounded-full border border-white/10 bg-background/50 backdrop-blur-xl pl-2 pr-2 py-2">
+          <a href="#top" className="flex items-center gap-2.5 pl-1">
+            <span className="grid place-items-center h-8 w-8 rounded-full bg-gradient-violet text-xs font-bold text-white">
+              P
+            </span>
+            <span className="text-sm font-semibold hidden sm:inline">Pravallika</span>
           </a>
           <nav className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
-            <a href="#work" className="hover:text-foreground transition">Work</a>
-            <a href="#about" className="hover:text-foreground transition">About</a>
-            <a href="#stack" className="hover:text-foreground transition">Stack</a>
-            <a href="#contact" className="hover:text-foreground transition">Contact</a>
+            {links.map((l) => (
+              <a key={l.href} href={l.href} className="hover:text-foreground transition">
+                {l.label}
+              </a>
+            ))}
           </nav>
           <a
             href="#contact"
-            className="inline-flex items-center gap-1.5 rounded-full bg-lime px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-violet px-4 sm:px-5 py-2 text-sm font-medium text-white glow-violet hover:opacity-95 transition"
           >
-            Let's talk <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+            Let's talk
           </a>
         </div>
       </div>
@@ -148,110 +152,143 @@ function Nav() {
   );
 }
 
+function useTypewriter(words: string[], speed = 90, pause = 1400) {
+  const [i, setI] = useState(0);
+  const [text, setText] = useState("");
+  const [del, setDel] = useState(false);
+  useEffect(() => {
+    const w = words[i % words.length];
+    if (!del && text === w) {
+      const t = setTimeout(() => setDel(true), pause);
+      return () => clearTimeout(t);
+    }
+    if (del && text === "") {
+      setDel(false);
+      setI((v) => (v + 1) % words.length);
+      return;
+    }
+    const t = setTimeout(() => {
+      setText((prev) => (del ? prev.slice(0, -1) : w.slice(0, prev.length + 1)));
+    }, del ? speed / 2 : speed);
+    return () => clearTimeout(t);
+  }, [text, del, i, words, speed, pause]);
+  return text;
+}
+
 function Hero() {
+  const role = useTypewriter(ROLES);
   return (
-    <section id="top" className="relative pt-40 pb-28 sm:pt-48 sm:pb-36 overflow-hidden grain">
+    <section id="top" className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
       {/* orbs */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute top-1/3 -left-32 h-[420px] w-[420px] rounded-full bg-lime/20 blur-[120px] animate-orb" />
-        <div className="absolute bottom-0 right-0 h-[380px] w-[380px] rounded-full bg-lime/10 blur-[120px] animate-orb [animation-delay:-7s]" />
+        <div className="absolute top-1/4 left-[10%] h-[420px] w-[420px] rounded-full bg-violet/30 blur-[140px] animate-orb" />
+        <div className="absolute bottom-0 right-[5%] h-[360px] w-[360px] rounded-full bg-indigo/30 blur-[140px] animate-orb [animation-delay:-7s]" />
       </div>
 
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground mb-8">
-          <span className="h-px w-8 bg-muted-foreground/60" />
+      <div className="mx-auto max-w-5xl px-5 sm:px-8 w-full text-center">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 backdrop-blur px-4 py-1.5 text-xs sm:text-sm text-muted-foreground">
+          <Sparkles className="h-3.5 w-3.5 text-violet" />
+          <span>Available for internships</span>
+          <span className="opacity-50">·</span>
           <MapPin className="h-3.5 w-3.5" />
-          <span>Remote · Available Q3 2026</span>
+          <span>Visakhapatnam, IN</span>
         </div>
 
-        <h1 className="font-display text-[clamp(2.75rem,9vw,7.5rem)] leading-[0.95] tracking-tight">
-          Building <em className="text-lime not-italic">thoughtful</em>
-          <br />
-          web products with
-          <br />
-          <em className="italic text-muted-foreground">code &amp; care.</em>
+        <h1 className="mt-8 font-display font-extrabold text-[clamp(3rem,12vw,7.5rem)] leading-[0.95] tracking-tight text-gradient-violet">
+          Pravallika
         </h1>
 
-        <div className="mt-12 grid md:grid-cols-[1fr_auto] gap-8 items-end">
-          <p className="max-w-xl text-base sm:text-lg text-muted-foreground leading-relaxed">
-            I'm Pravallika — a full-stack developer who treats the browser like a craft.
-            For the past four years I've shipped SaaS, internal tools, and open
-            source for startups across three continents.
-          </p>
-          <div className="flex items-center gap-3">
-            <a
-              href="#work"
-              className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
-            >
-              See my work <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} />
-            </a>
-            <a
-              href="/resume.pdf"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium hover:bg-white/5 transition"
-            >
-              Résumé
-            </a>
-          </div>
+        <div className="mt-5 h-8 sm:h-10 text-lg sm:text-2xl font-medium text-violet">
+          Aspiring {role}
+          <span className="inline-block w-[2px] h-[1em] align-middle bg-violet ml-1 animate-caret" />
+        </div>
+
+        <p className="mt-6 mx-auto max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
+          Computer Science (AI-ML) student passionate about building intelligent and impactful
+          digital solutions — from full-stack web apps to ML pipelines that solve real-world problems.
+        </p>
+
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-violet px-6 py-3 text-sm font-medium text-white glow-violet hover:opacity-95 transition"
+          >
+            View Projects <ArrowDown className="h-4 w-4" />
+          </a>
+          <a
+            href="/resume.pdf"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium hover:bg-white/10 transition"
+          >
+            <Download className="h-4 w-4" /> Resume
+          </a>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium hover:bg-white/10 transition"
+          >
+            <Mail className="h-4 w-4" /> Contact
+          </a>
+        </div>
+
+        <div className="mt-10 flex items-center justify-center gap-5 text-muted-foreground">
+          <a href="https://github.com" aria-label="GitHub" className="grid place-items-center h-10 w-10 rounded-full border border-white/10 bg-white/5 hover:text-foreground hover:border-violet/50 transition">
+            <Github className="h-4 w-4" />
+          </a>
+          <a href="https://linkedin.com" aria-label="LinkedIn" className="grid place-items-center h-10 w-10 rounded-full border border-white/10 bg-white/5 hover:text-foreground hover:border-violet/50 transition">
+            <Linkedin className="h-4 w-4" />
+          </a>
+          <a href="mailto:pravallika@example.com" className="text-sm hover:text-foreground transition">
+            pravallika@example.com
+          </a>
         </div>
       </div>
     </section>
   );
 }
 
-function Marquee() {
-  const row = [...SKILLS, ...SKILLS];
+function SectionHeading({ kicker, title }: { kicker: string; title: string }) {
   return (
-    <section aria-label="Skills" className="border-y border-white/10 py-6 bg-surface/40 overflow-hidden">
-      <div className="flex w-max animate-marquee gap-12 whitespace-nowrap">
-        {row.map((s, i) => (
-          <span key={i} className="flex items-center gap-12 text-2xl sm:text-3xl font-display text-muted-foreground">
-            {s}
-            <Sparkles className="h-4 w-4 text-lime" />
-          </span>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function SectionLabel({ n, title }: { n: string; title: string }) {
-  return (
-    <div className="flex items-center gap-3 mb-12 text-xs font-mono uppercase tracking-[0.25em] text-muted-foreground">
-      <span className="text-lime">{n}</span>
-      <span className="h-px flex-1 bg-white/10" />
-      <span>{title}</span>
+    <div className="text-center mb-14">
+      <div className="text-xs font-mono uppercase tracking-[0.3em] text-violet">{kicker}</div>
+      <h2 className="mt-3 font-display font-bold text-3xl sm:text-5xl tracking-tight">{title}</h2>
+      <div className="mt-4 mx-auto h-[3px] w-16 rounded-full bg-gradient-violet" />
     </div>
   );
 }
 
 function About() {
   return (
-    <section id="about" className="py-28 sm:py-36">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionLabel n="/01" title="About" />
-        <div className="grid md:grid-cols-12 gap-10">
-          <div className="md:col-span-7">
-            <h2 className="font-display text-4xl sm:text-6xl leading-[1.05] tracking-tight">
-              I care about the small details most people never notice —
-              <em className="text-lime"> the ones that make software feel alive.</em>
-            </h2>
-          </div>
-          <div className="md:col-span-5 space-y-5 text-muted-foreground leading-relaxed">
-            <p>
-              I started coding at fifteen by reverse-engineering a Tumblr theme.
-              Today I work across the stack — designing schemas, shipping APIs,
-              and obsessing over how a button feels when you press it.
-            </p>
-            <p>
-              Outside the editor I'm usually surfing, brewing pour-over, or
-              tinkering with mechanical keyboards. I believe great products
-              come from teams that care as much about people as pixels.
-            </p>
-            <div className="grid grid-cols-3 gap-4 pt-4">
-              <Stat n="40+" l="Projects shipped" />
-              <Stat n="4 yrs" l="Building for the web" />
-              <Stat n="12" l="Open source repos" />
+    <section id="about" className="py-24 sm:py-32">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
+        <SectionHeading kicker="About" title="A little about me" />
+        <div className="grid md:grid-cols-5 gap-8 items-start">
+          <div className="md:col-span-2 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur">
+            <div className="grid place-items-center h-24 w-24 rounded-2xl bg-gradient-violet text-3xl font-bold text-white glow-violet">
+              P
             </div>
+            <div className="mt-6 font-display text-xl font-semibold">Pravallika</div>
+            <div className="text-sm text-muted-foreground">CS (AI-ML) · Visakhapatnam, IN</div>
+            <div className="mt-6 grid grid-cols-3 gap-3 text-center">
+              <Stat n="10+" l="Projects" />
+              <Stat n="4+" l="Tech stacks" />
+              <Stat n="∞" l="Curiosity" />
+            </div>
+          </div>
+          <div className="md:col-span-3 space-y-4 text-muted-foreground leading-relaxed">
+            <p>
+              Hi, I'm Pravallika — a Computer Science student specializing in Artificial
+              Intelligence and Machine Learning. I love building things that live on the web
+              and learn from data.
+            </p>
+            <p>
+              My focus is on writing clean, accessible interfaces and pairing them with
+              thoughtful backend and ML logic. I'm currently interning as a Full Stack Web
+              Developer at <span className="text-foreground">Future Interns</span>, where I
+              ship real projects every week.
+            </p>
+            <p>
+              When I'm not coding, you'll find me reading about new AI research, sketching
+              UI ideas, or exploring open source.
+            </p>
           </div>
         </div>
       </div>
@@ -261,64 +298,31 @@ function About() {
 
 function Stat({ n, l }: { n: string; l: string }) {
   return (
-    <div>
-      <div className="font-display text-3xl text-foreground">{n}</div>
-      <div className="mt-1 text-xs text-muted-foreground">{l}</div>
+    <div className="rounded-xl bg-white/5 border border-white/10 py-3">
+      <div className="font-display text-xl font-bold text-foreground">{n}</div>
+      <div className="text-[10px] uppercase tracking-wider text-muted-foreground mt-1">{l}</div>
     </div>
   );
 }
 
-function Projects() {
+function Skills() {
   return (
-    <section id="work" className="py-28 sm:py-36 border-t border-white/10">
+    <section id="skills" className="py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionLabel n="/02" title="Selected Work" />
-        <div className="grid gap-4">
-          {PROJECTS.map((p) => (
-            <a
-              key={p.n}
-              href={p.href}
-              className="group relative grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_2fr_3fr_auto] items-start gap-4 sm:gap-8 rounded-2xl border border-white/10 bg-surface/40 p-6 sm:p-8 hover:bg-surface/80 hover:border-lime/40 transition-all duration-300"
-            >
-              <span className="font-mono text-xs text-muted-foreground pt-2">{p.n}</span>
-              <div className="min-w-0">
-                <h3 className="font-display text-2xl sm:text-4xl leading-tight">{p.title}</h3>
-                <div className="mt-2 text-xs font-mono uppercase tracking-wider text-muted-foreground">
-                  {p.tag} · {p.year}
-                </div>
-              </div>
-              <div className="col-span-3 sm:col-span-1 min-w-0">
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">{p.desc}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {p.stack.map((s) => (
-                    <span key={s} className="rounded-full border border-white/10 px-3 py-1 text-xs text-muted-foreground">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <ArrowUpRight className="h-6 w-6 shrink-0 text-muted-foreground group-hover:text-lime group-hover:rotate-12 transition-all" />
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Stack() {
-  return (
-    <section id="stack" className="py-28 sm:py-36 border-t border-white/10">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionLabel n="/03" title="Tech Stack" />
+        <SectionHeading kicker="Skills" title="Tools I build with" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {STACK.map(({ icon: Icon, label, items }) => (
-            <div key={label} className="rounded-2xl border border-white/10 bg-surface/40 p-6">
-              <Icon className="h-5 w-5 text-lime" />
-              <div className="mt-6 text-xs font-mono uppercase tracking-wider text-muted-foreground">{label}</div>
-              <ul className="mt-3 space-y-1.5">
+          {SKILLS.map(({ icon: Icon, label, items }) => (
+            <div
+              key={label}
+              className="group rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-violet/40 hover:bg-white/[0.07] transition"
+            >
+              <div className="grid place-items-center h-11 w-11 rounded-xl bg-gradient-violet text-white">
+                <Icon className="h-5 w-5" />
+              </div>
+              <div className="mt-5 text-xs font-mono uppercase tracking-wider text-muted-foreground">{label}</div>
+              <ul className="mt-2 space-y-1.5">
                 {items.map((i) => (
-                  <li key={i} className="font-display text-xl">{i}</li>
+                  <li key={i} className="text-base font-medium">{i}</li>
                 ))}
               </ul>
             </div>
@@ -329,74 +333,105 @@ function Stack() {
   );
 }
 
+function Projects() {
+  return (
+    <section id="projects" className="py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeading kicker="Projects" title="Selected work" />
+        <div className="grid md:grid-cols-2 gap-5">
+          {PROJECTS.map((p) => (
+            <article
+              key={p.title}
+              className="group relative rounded-2xl border border-white/10 bg-white/5 p-7 hover:border-violet/50 hover:bg-white/[0.07] transition overflow-hidden"
+            >
+              <div className="absolute -top-20 -right-20 h-48 w-48 rounded-full bg-violet/20 blur-3xl opacity-0 group-hover:opacity-100 transition" />
+              <div className="text-xs font-mono uppercase tracking-wider text-violet">{p.tag}</div>
+              <h3 className="mt-2 font-display text-2xl font-semibold">{p.title}</h3>
+              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {p.stack.map((s) => (
+                  <span key={s} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-muted-foreground">
+                    {s}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-violet">
+                View project <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition" />
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Achievements() {
+  return (
+    <section id="achievements" className="py-24 sm:py-32">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
+        <SectionHeading kicker="Achievements" title="Milestones so far" />
+        <div className="grid sm:grid-cols-3 gap-4">
+          {ACHIEVEMENTS.map(({ icon: Icon, title, desc }) => (
+            <div key={title} className="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <div className="grid place-items-center h-11 w-11 rounded-xl bg-gradient-violet text-white">
+                <Icon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-5 font-display text-lg font-semibold leading-tight">{title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
-  const [state, setState] = useState<{ name: string; email: string; message: string }>({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [state, setState] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const subject = encodeURIComponent(`Portfolio inquiry from ${state.name}`);
     const body = encodeURIComponent(`${state.message}\n\n— ${state.name}\n${state.email}`);
-    window.location.href = `mailto:hello@alexrivera.dev?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:pravallika@example.com?subject=${subject}&body=${body}`;
     setSent(true);
   };
 
   return (
-    <section id="contact" className="py-28 sm:py-36 border-t border-white/10">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 grid md:grid-cols-2 gap-12">
-        <div>
-          <SectionLabel n="/04" title="Contact" />
-          <h2 className="font-display text-5xl sm:text-7xl leading-[0.95] tracking-tight">
-            Let's build
-            <br />
-            <em className="text-lime">something good.</em>
-          </h2>
-          <p className="mt-6 max-w-md text-muted-foreground">
-            Have a project in mind, a role to fill, or just want to swap notes on
-            React internals? My inbox is open.
-          </p>
-          <div className="mt-8 space-y-3 text-sm">
-            <a href="mailto:hello@alexrivera.dev" className="flex items-center gap-3 hover:text-lime transition">
-              <Mail className="h-4 w-4" /> hello@alexrivera.dev
-            </a>
-            <a href="https://github.com" className="flex items-center gap-3 hover:text-lime transition">
-              <Github className="h-4 w-4" /> github.com/alexrivera
-            </a>
-            <a href="https://linkedin.com" className="flex items-center gap-3 hover:text-lime transition">
-              <Linkedin className="h-4 w-4" /> linkedin.com/in/alexrivera
-            </a>
-            <a href="https://twitter.com" className="flex items-center gap-3 hover:text-lime transition">
-              <Twitter className="h-4 w-4" /> @alexrivera
-            </a>
-          </div>
-        </div>
+    <section id="contact" className="py-24 sm:py-32">
+      <div className="mx-auto max-w-3xl px-5 sm:px-8">
+        <SectionHeading kicker="Contact" title="Let's build something good" />
+        <p className="text-center text-muted-foreground -mt-8 mb-10 max-w-xl mx-auto">
+          Have an internship opening, a freelance project, or just want to say hi?
+          Drop a message — I reply within a day.
+        </p>
 
-        <form onSubmit={handleSubmit} className="rounded-2xl border border-white/10 bg-surface/40 p-6 sm:p-8 space-y-4">
-          <Field label="Name">
-            <input
-              required
-              maxLength={80}
-              value={state.name}
-              onChange={(e) => setState({ ...state, name: e.target.value })}
-              className="w-full bg-transparent border-b border-white/15 py-2 text-base outline-none focus:border-lime transition"
-              placeholder="Jane Cooper"
-            />
-          </Field>
-          <Field label="Email">
-            <input
-              required
-              type="email"
-              maxLength={120}
-              value={state.email}
-              onChange={(e) => setState({ ...state, email: e.target.value })}
-              className="w-full bg-transparent border-b border-white/15 py-2 text-base outline-none focus:border-lime transition"
-              placeholder="jane@company.com"
-            />
-          </Field>
+        <form onSubmit={handleSubmit} className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8 space-y-4 backdrop-blur">
+          <div className="grid sm:grid-cols-2 gap-4">
+            <Field label="Name">
+              <input
+                required
+                maxLength={80}
+                value={state.name}
+                onChange={(e) => setState({ ...state, name: e.target.value })}
+                className="w-full rounded-xl bg-background/40 border border-white/10 px-4 py-3 text-sm outline-none focus:border-violet transition"
+                placeholder="Your name"
+              />
+            </Field>
+            <Field label="Email">
+              <input
+                required
+                type="email"
+                maxLength={120}
+                value={state.email}
+                onChange={(e) => setState({ ...state, email: e.target.value })}
+                className="w-full rounded-xl bg-background/40 border border-white/10 px-4 py-3 text-sm outline-none focus:border-violet transition"
+                placeholder="you@example.com"
+              />
+            </Field>
+          </div>
           <Field label="Message">
             <textarea
               required
@@ -404,18 +439,30 @@ function Contact() {
               rows={5}
               value={state.message}
               onChange={(e) => setState({ ...state, message: e.target.value })}
-              className="w-full bg-transparent border-b border-white/15 py-2 text-base outline-none focus:border-lime transition resize-none"
+              className="w-full rounded-xl bg-background/40 border border-white/10 px-4 py-3 text-sm outline-none focus:border-violet transition resize-none"
               placeholder="Tell me a little about what you're working on…"
             />
           </Field>
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-violet px-6 py-3.5 text-sm font-medium text-white glow-violet hover:opacity-95 transition"
           >
             {sent ? "Opening your mail app…" : "Send message"}
             <Send className="h-4 w-4" />
           </button>
         </form>
+
+        <div className="mt-8 flex items-center justify-center gap-5 text-muted-foreground text-sm">
+          <a href="mailto:pravallika@example.com" className="inline-flex items-center gap-2 hover:text-foreground transition">
+            <Mail className="h-4 w-4" /> pravallika@example.com
+          </a>
+          <a href="https://github.com" className="inline-flex items-center gap-2 hover:text-foreground transition">
+            <Github className="h-4 w-4" /> GitHub
+          </a>
+          <a href="https://linkedin.com" className="inline-flex items-center gap-2 hover:text-foreground transition">
+            <Linkedin className="h-4 w-4" /> LinkedIn
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -425,17 +472,17 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   return (
     <label className="block">
       <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">{label}</span>
-      <div className="mt-1">{children}</div>
+      <div className="mt-1.5">{children}</div>
     </label>
   );
 }
 
 function Footer() {
   return (
-    <footer className="border-t border-white/10 py-10">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground font-mono">
-        <span>© 2026 Pravallika. Crafted in TanStack Start.</span>
-        <span>v1.0 — Last updated June 2026</span>
+    <footer className="border-t border-white/10 py-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
+        <span>© 2026 Pravallika. Built with TanStack Start & Tailwind.</span>
+        <span className="font-mono">Designed & coded with ♥</span>
       </div>
     </footer>
   );
