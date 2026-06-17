@@ -81,7 +81,7 @@ const PROJECTS = [
   {
     title: "Portfolio v1",
     tag: "Web · TanStack",
-    desc: "This very site — a fast, accessible personal portfolio built with TanStack Start, Tailwind v4 and a custom violet design system.",
+    desc: "This very site — a fast, accessible personal portfolio built with TanStack Start, Tailwind v4 and a custom sunset design system.",
     stack: ["TanStack Start", "Tailwind", "TypeScript"],
   },
   {
@@ -95,7 +95,6 @@ const PROJECTS = [
 const ACHIEVEMENTS = [
   { icon: Trophy, title: "Future Interns — Full Stack Track", desc: "Selected as a Full Stack Web Development intern. Building production-ready projects mentored by industry developers." },
   { icon: GraduationCap, title: "B.Tech in Computer Science (AI-ML)", desc: "Pursuing a specialization in Artificial Intelligence & Machine Learning with a consistent academic record." },
-  { icon: Sparkles, title: "Hackathon Finalist", desc: "Reached the final round of an inter-college hackathon with an AI-powered accessibility tool." },
 ];
 
 function Portfolio() {
@@ -128,7 +127,7 @@ function Nav() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 mt-4">
         <div className="flex items-center justify-between rounded-full border border-white/10 bg-background/50 backdrop-blur-xl pl-2 pr-2 py-2">
           <a href="#top" className="flex items-center gap-2.5 pl-1">
-            <span className="grid place-items-center h-8 w-8 rounded-full bg-gradient-violet text-xs font-bold text-white">
+            <span className="grid place-items-center h-8 w-8 rounded-full bg-gradient-coral text-xs font-bold text-white">
               P
             </span>
             <span className="text-sm font-semibold hidden sm:inline">Pravallika</span>
@@ -142,7 +141,7 @@ function Nav() {
           </nav>
           <a
             href="#contact"
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-violet px-4 sm:px-5 py-2 text-sm font-medium text-white glow-violet hover:opacity-95 transition"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-coral px-4 sm:px-5 py-2 text-sm font-medium text-white glow-coral hover:opacity-95 transition"
           >
             Let's talk
           </a>
@@ -181,26 +180,26 @@ function Hero() {
     <section id="top" className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
       {/* orbs */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute top-1/4 left-[10%] h-[420px] w-[420px] rounded-full bg-violet/30 blur-[140px] animate-orb" />
-        <div className="absolute bottom-0 right-[5%] h-[360px] w-[360px] rounded-full bg-indigo/30 blur-[140px] animate-orb [animation-delay:-7s]" />
+        <div className="absolute top-1/4 left-[10%] h-[420px] w-[420px] rounded-full bg-coral/30 blur-[140px] animate-orb" />
+        <div className="absolute bottom-0 right-[5%] h-[360px] w-[360px] rounded-full bg-rose/30 blur-[140px] animate-orb [animation-delay:-7s]" />
       </div>
 
       <div className="mx-auto max-w-5xl px-5 sm:px-8 w-full text-center">
         <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 backdrop-blur px-4 py-1.5 text-xs sm:text-sm text-muted-foreground">
-          <Sparkles className="h-3.5 w-3.5 text-violet" />
+          <Sparkles className="h-3.5 w-3.5 text-coral" />
           <span>Available for internships</span>
           <span className="opacity-50">·</span>
           <MapPin className="h-3.5 w-3.5" />
           <span>Visakhapatnam, IN</span>
         </div>
 
-        <h1 className="mt-8 font-display font-extrabold text-[clamp(3rem,12vw,7.5rem)] leading-[0.95] tracking-tight text-gradient-violet">
+        <h1 className="mt-8 font-display font-extrabold text-[clamp(3rem,12vw,7.5rem)] leading-[0.95] tracking-tight text-gradient-coral">
           Pravallika
         </h1>
 
-        <div className="mt-5 h-8 sm:h-10 text-lg sm:text-2xl font-medium text-violet">
+        <div className="mt-5 h-8 sm:h-10 text-lg sm:text-2xl font-medium text-coral">
           Aspiring {role}
-          <span className="inline-block w-[2px] h-[1em] align-middle bg-violet ml-1 animate-caret" />
+          <span className="inline-block w-[2px] h-[1em] align-middle bg-coral ml-1 animate-caret" />
         </div>
 
         <p className="mt-6 mx-auto max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -211,7 +210,7 @@ function Hero() {
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-violet px-6 py-3 text-sm font-medium text-white glow-violet hover:opacity-95 transition"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-coral px-6 py-3 text-sm font-medium text-white glow-coral hover:opacity-95 transition"
           >
             View Projects <ArrowDown className="h-4 w-4" />
           </a>
@@ -230,10 +229,10 @@ function Hero() {
         </div>
 
         <div className="mt-10 flex items-center justify-center gap-5 text-muted-foreground">
-          <a href="https://github.com" aria-label="GitHub" className="grid place-items-center h-10 w-10 rounded-full border border-white/10 bg-white/5 hover:text-foreground hover:border-violet/50 transition">
+          <a href="https://github.com" aria-label="GitHub" className="grid place-items-center h-10 w-10 rounded-full border border-white/10 bg-white/5 hover:text-foreground hover:border-coral/50 transition">
             <Github className="h-4 w-4" />
           </a>
-          <a href="https://linkedin.com" aria-label="LinkedIn" className="grid place-items-center h-10 w-10 rounded-full border border-white/10 bg-white/5 hover:text-foreground hover:border-violet/50 transition">
+          <a href="https://linkedin.com" aria-label="LinkedIn" className="grid place-items-center h-10 w-10 rounded-full border border-white/10 bg-white/5 hover:text-foreground hover:border-coral/50 transition">
             <Linkedin className="h-4 w-4" />
           </a>
           <a href="mailto:pravallika@example.com" className="text-sm hover:text-foreground transition">
@@ -248,9 +247,9 @@ function Hero() {
 function SectionHeading({ kicker, title }: { kicker: string; title: string }) {
   return (
     <div className="text-center mb-14">
-      <div className="text-xs font-mono uppercase tracking-[0.3em] text-violet">{kicker}</div>
+      <div className="text-xs font-mono uppercase tracking-[0.3em] text-coral">{kicker}</div>
       <h2 className="mt-3 font-display font-bold text-3xl sm:text-5xl tracking-tight">{title}</h2>
-      <div className="mt-4 mx-auto h-[3px] w-16 rounded-full bg-gradient-violet" />
+      <div className="mt-4 mx-auto h-[3px] w-16 rounded-full bg-gradient-coral" />
     </div>
   );
 }
@@ -262,7 +261,7 @@ function About() {
         <SectionHeading kicker="About" title="A little about me" />
         <div className="grid md:grid-cols-5 gap-8 items-start">
           <div className="md:col-span-2 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur">
-            <div className="grid place-items-center h-24 w-24 rounded-2xl bg-gradient-violet text-3xl font-bold text-white glow-violet">
+            <div className="grid place-items-center h-24 w-24 rounded-2xl bg-gradient-coral text-3xl font-bold text-white glow-coral">
               P
             </div>
             <div className="mt-6 font-display text-xl font-semibold">Pravallika</div>
@@ -314,9 +313,9 @@ function Skills() {
           {SKILLS.map(({ icon: Icon, label, items }) => (
             <div
               key={label}
-              className="group rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-violet/40 hover:bg-white/[0.07] transition"
+              className="group rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-coral/40 hover:bg-white/[0.07] transition"
             >
-              <div className="grid place-items-center h-11 w-11 rounded-xl bg-gradient-violet text-white">
+              <div className="grid place-items-center h-11 w-11 rounded-xl bg-gradient-coral text-white">
                 <Icon className="h-5 w-5" />
               </div>
               <div className="mt-5 text-xs font-mono uppercase tracking-wider text-muted-foreground">{label}</div>
@@ -342,10 +341,10 @@ function Projects() {
           {PROJECTS.map((p) => (
             <article
               key={p.title}
-              className="group relative rounded-2xl border border-white/10 bg-white/5 p-7 hover:border-violet/50 hover:bg-white/[0.07] transition overflow-hidden"
+              className="group relative rounded-2xl border border-white/10 bg-white/5 p-7 hover:border-coral/50 hover:bg-white/[0.07] transition overflow-hidden"
             >
-              <div className="absolute -top-20 -right-20 h-48 w-48 rounded-full bg-violet/20 blur-3xl opacity-0 group-hover:opacity-100 transition" />
-              <div className="text-xs font-mono uppercase tracking-wider text-violet">{p.tag}</div>
+              <div className="absolute -top-20 -right-20 h-48 w-48 rounded-full bg-coral/20 blur-3xl opacity-0 group-hover:opacity-100 transition" />
+              <div className="text-xs font-mono uppercase tracking-wider text-coral">{p.tag}</div>
               <h3 className="mt-2 font-display text-2xl font-semibold">{p.title}</h3>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
               <div className="mt-5 flex flex-wrap gap-2">
@@ -355,7 +354,7 @@ function Projects() {
                   </span>
                 ))}
               </div>
-              <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-violet">
+              <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-coral">
                 View project <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition" />
               </div>
             </article>
@@ -371,10 +370,10 @@ function Achievements() {
     <section id="achievements" className="py-24 sm:py-32">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <SectionHeading kicker="Achievements" title="Milestones so far" />
-        <div className="grid sm:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 gap-4">
           {ACHIEVEMENTS.map(({ icon: Icon, title, desc }) => (
             <div key={title} className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <div className="grid place-items-center h-11 w-11 rounded-xl bg-gradient-violet text-white">
+              <div className="grid place-items-center h-11 w-11 rounded-xl bg-gradient-coral text-white">
                 <Icon className="h-5 w-5" />
               </div>
               <h3 className="mt-5 font-display text-lg font-semibold leading-tight">{title}</h3>
@@ -416,7 +415,7 @@ function Contact() {
                 maxLength={80}
                 value={state.name}
                 onChange={(e) => setState({ ...state, name: e.target.value })}
-                className="w-full rounded-xl bg-background/40 border border-white/10 px-4 py-3 text-sm outline-none focus:border-violet transition"
+                className="w-full rounded-xl bg-background/40 border border-white/10 px-4 py-3 text-sm outline-none focus:border-coral transition"
                 placeholder="Your name"
               />
             </Field>
@@ -427,7 +426,7 @@ function Contact() {
                 maxLength={120}
                 value={state.email}
                 onChange={(e) => setState({ ...state, email: e.target.value })}
-                className="w-full rounded-xl bg-background/40 border border-white/10 px-4 py-3 text-sm outline-none focus:border-violet transition"
+                className="w-full rounded-xl bg-background/40 border border-white/10 px-4 py-3 text-sm outline-none focus:border-coral transition"
                 placeholder="you@example.com"
               />
             </Field>
@@ -439,13 +438,13 @@ function Contact() {
               rows={5}
               value={state.message}
               onChange={(e) => setState({ ...state, message: e.target.value })}
-              className="w-full rounded-xl bg-background/40 border border-white/10 px-4 py-3 text-sm outline-none focus:border-violet transition resize-none"
+              className="w-full rounded-xl bg-background/40 border border-white/10 px-4 py-3 text-sm outline-none focus:border-coral transition resize-none"
               placeholder="Tell me a little about what you're working on…"
             />
           </Field>
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-violet px-6 py-3.5 text-sm font-medium text-white glow-violet hover:opacity-95 transition"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-coral px-6 py-3.5 text-sm font-medium text-white glow-coral hover:opacity-95 transition"
           >
             {sent ? "Opening your mail app…" : "Send message"}
             <Send className="h-4 w-4" />
