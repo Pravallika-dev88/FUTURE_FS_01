@@ -314,9 +314,11 @@ function Projects() {
         <SectionHeading kicker="Projects" title="Selected work" />
         <div className="grid md:grid-cols-2 gap-5">
           {PROJECTS.map((p) => (
-            <article
-              key={p.title}
-              className="group relative rounded-2xl border border-white/10 bg-white/5 p-7 hover:border-coral/50 hover:bg-white/[0.07] transition overflow-hidden"
+            <Link
+              key={p.id}
+              to="/projects/$projectId"
+              params={{ projectId: p.id }}
+              className="group relative rounded-2xl border border-white/10 bg-white/5 p-7 hover:border-coral/50 hover:bg-white/[0.07] transition overflow-hidden block"
             >
               <div className="absolute -top-20 -right-20 h-48 w-48 rounded-full bg-coral/20 blur-3xl opacity-0 group-hover:opacity-100 transition" />
               <div className="text-xs font-mono uppercase tracking-wider text-coral">{p.tag}</div>
@@ -332,7 +334,7 @@ function Projects() {
               <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-coral">
                 View project <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition" />
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>
