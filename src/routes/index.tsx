@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
@@ -17,6 +17,7 @@ import {
   Trophy,
   GraduationCap,
 } from "lucide-react";
+import { PROJECTS } from "../lib/projects";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,32 +66,6 @@ const SKILLS = [
   { icon: Code2, label: "Tools", items: ["Git & GitHub", "VS Code", "Figma", "Postman"] },
 ];
 
-const PROJECTS = [
-  {
-    title: "Task Tracker — Future Interns",
-    tag: "Full Stack · MERN",
-    desc: "A submission & feedback portal built during my Full Stack internship. Role-based dashboards for mentors and interns with JWT auth.",
-    stack: ["React", "Express", "MongoDB", "JWT"],
-  },
-  {
-    title: "Smart Study Planner",
-    tag: "AI · React",
-    desc: "An AI-assisted study planner that builds personalized weekly schedules from your goals using a lightweight ML scoring model.",
-    stack: ["React", "Python", "FastAPI", "scikit-learn"],
-  },
-  {
-    title: "Portfolio v1",
-    tag: "Web · TanStack",
-    desc: "This very site — a fast, accessible personal portfolio built with TanStack Start, Tailwind v4 and a custom sunset design system.",
-    stack: ["TanStack Start", "Tailwind", "TypeScript"],
-  },
-  {
-    title: "Sentiment Dashboard",
-    tag: "ML · Data Viz",
-    desc: "Real-time sentiment analysis dashboard for product reviews using a fine-tuned NLP model and a Recharts visualization layer.",
-    stack: ["Python", "Flask", "React", "Recharts"],
-  },
-];
 
 const ACHIEVEMENTS = [
   { icon: Trophy, title: "Future Interns — Full Stack Track", desc: "Selected as a Full Stack Web Development intern. Building production-ready projects mentored by industry developers." },
@@ -339,9 +314,11 @@ function Projects() {
         <SectionHeading kicker="Projects" title="Selected work" />
         <div className="grid md:grid-cols-2 gap-5">
           {PROJECTS.map((p) => (
-            <article
-              key={p.title}
-              className="group relative rounded-2xl border border-white/10 bg-white/5 p-7 hover:border-coral/50 hover:bg-white/[0.07] transition overflow-hidden"
+            <Link
+              key={p.id}
+              to="/projects/$projectId"
+              params={{ projectId: p.id }}
+              className="group relative rounded-2xl border border-white/10 bg-white/5 p-7 hover:border-coral/50 hover:bg-white/[0.07] transition overflow-hidden block"
             >
               <div className="absolute -top-20 -right-20 h-48 w-48 rounded-full bg-coral/20 blur-3xl opacity-0 group-hover:opacity-100 transition" />
               <div className="text-xs font-mono uppercase tracking-wider text-coral">{p.tag}</div>
@@ -357,7 +334,7 @@ function Projects() {
               <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-coral">
                 View project <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition" />
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>
