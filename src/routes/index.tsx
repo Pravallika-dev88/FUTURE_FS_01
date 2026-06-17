@@ -66,32 +66,6 @@ const SKILLS = [
   { icon: Code2, label: "Tools", items: ["Git & GitHub", "VS Code", "Figma", "Postman"] },
 ];
 
-const PROJECTS = [
-  {
-    title: "Task Tracker — Future Interns",
-    tag: "Full Stack · MERN",
-    desc: "A submission & feedback portal built during my Full Stack internship. Role-based dashboards for mentors and interns with JWT auth.",
-    stack: ["React", "Express", "MongoDB", "JWT"],
-  },
-  {
-    title: "Smart Study Planner",
-    tag: "AI · React",
-    desc: "An AI-assisted study planner that builds personalized weekly schedules from your goals using a lightweight ML scoring model.",
-    stack: ["React", "Python", "FastAPI", "scikit-learn"],
-  },
-  {
-    title: "Portfolio v1",
-    tag: "Web · TanStack",
-    desc: "This very site — a fast, accessible personal portfolio built with TanStack Start, Tailwind v4 and a custom sunset design system.",
-    stack: ["TanStack Start", "Tailwind", "TypeScript"],
-  },
-  {
-    title: "Sentiment Dashboard",
-    tag: "ML · Data Viz",
-    desc: "Real-time sentiment analysis dashboard for product reviews using a fine-tuned NLP model and a Recharts visualization layer.",
-    stack: ["Python", "Flask", "React", "Recharts"],
-  },
-];
 
 const ACHIEVEMENTS = [
   { icon: Trophy, title: "Future Interns — Full Stack Track", desc: "Selected as a Full Stack Web Development intern. Building production-ready projects mentored by industry developers." },
