@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
@@ -17,6 +17,7 @@ import {
   Trophy,
   GraduationCap,
 } from "lucide-react";
+import { PROJECTS } from "../lib/projects";
 
 export const Route = createFileRoute("/")({
   head: () => ({
