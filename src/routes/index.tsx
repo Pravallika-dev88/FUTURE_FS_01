@@ -318,7 +318,8 @@ function Projects() {
               key={p.id}
               to="/projects/$projectId"
               params={{ projectId: p.id }}
-              className="group relative rounded-2xl border border-white/10 bg-white/5 p-7 hover:border-coral/50 hover:bg-white/[0.07] transition overflow-hidden block"
+              preload="intent"
+              className="group relative rounded-2xl border border-white/10 bg-white/5 p-7 hover:border-coral/50 hover:bg-white/[0.07] hover:-translate-y-1 hover:shadow-2xl hover:shadow-coral/10 transition-all duration-300 overflow-hidden block"
             >
               <div className="absolute -top-20 -right-20 h-48 w-48 rounded-full bg-coral/20 blur-3xl opacity-0 group-hover:opacity-100 transition" />
               <div className="text-xs font-mono uppercase tracking-wider text-coral">{p.tag}</div>
