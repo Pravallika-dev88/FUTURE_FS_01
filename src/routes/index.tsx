@@ -236,10 +236,7 @@ function About() {
         <SectionHeading kicker="About" title="A little about me" />
         <div className="grid md:grid-cols-5 gap-8 items-start">
           <div className="md:col-span-2 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur">
-            <div className="grid place-items-center h-24 w-24 rounded-2xl bg-gradient-coral text-3xl font-bold text-white glow-coral">
-              P
-            </div>
-            <div className="mt-6 font-display text-xl font-semibold">Pravallika</div>
+            <div className="font-display text-xl font-semibold">Pravallika</div>
             <div className="text-sm text-muted-foreground">CS (AI-ML) · Visakhapatnam, IN</div>
             <div className="mt-6 grid grid-cols-3 gap-3 text-center">
               <Stat n="10+" l="Projects" />
