@@ -117,8 +117,32 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <TopLoadingBar />
+      <PageTransition>
+        <Outlet />
+      </PageTransition>
     </QueryClientProvider>
+  );
+}
+
+function TopLoadingBar() {
+  const isLoading = useRouterState({ select: (s) => s.isLoading || s.isTransitioning });
+  return (
+    <div
+      aria-hidden
+      className={`fixed top-0 left-0 right-0 z-[100] h-0.5 bg-gradient-coral origin-left transition-all duration-300 ${
+        isLoading ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0"
+      }`}
+      style={{ transformOrigin: "left" }}
+    />
+  );
+}
+
+function PageTransition({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  return (
+    <div key={pathname} className="animate-fade-in">
+      {children}
+    </div>
   );
 }
